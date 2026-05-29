@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vista 3 – Al Reem Island | فرصة استثمارية استثنائية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#020c1b',
+              900: '#0A192F',
+              800: '#0d2137',
+              700: '#112840',
+              600: '#163350',
+            },
+            gold: {
+              300: '#f5e6b2',
+              400: '#e8c96a',
+              500: '#C9A84C',
+              600: '#a8832a',
+            },
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'serif'],
+            body: ['Cairo', 'sans-serif'],
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.8s ease forwards',
+            'shimmer': 'shimmer 2.5s infinite',
+            'pulse-gold': 'pulseGold 2s ease-in-out infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(30px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            },
+            pulseGold: {
+              '0%, 100%': { boxShadow: '0 0 0 0 rgba(201,168,76,0.4)' },
+              '50%': { boxShadow: '0 0 0 15px rgba(201,168,76,0)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #020c1b;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+    .gold-shimmer {
+      background: linear-gradient(90deg, #C9A84C 0%, #f5e6b2 40%, #C9A84C 60%, #a8832a 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s linear infinite;
+    }
+    .hero-bg {
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(13,33,55,0.95) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 80% 50%, rgba(201,168,76,0.07) 0%, transparent 60%),
+        linear-gradient(180deg, #020c1b 0%, #0A192F 40%, #0d2137 70%, #020c1b 100%);
+    }
+    .water-overlay {
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(201,168,76,0.02) 2px,
+        rgba(201,168,76,0.02) 4px
+      );
+      pointer-events: none;
+    }
+    .glass-card {
+      background: rgba(13, 33, 55, 0.6);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(201, 168, 76, 0.15);
+    }
+    .glass-card-light {
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(201, 168, 76, 0.12);
+    }
+    .gold-glow {
+      box-shadow: 0 0 30px rgba(201,168,76,0.15), 0 0 60px rgba(201,168,76,0.05);
+    }
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.4), transparent);
+    }
+    .price-tag {
+      background: linear-gradient(135deg, rgba(201,168,76,0.2) 0%, rgba(201,168,76,0.05) 100%);
+      border: 1px solid rgba(201,168,76,0.4);
+    }
+    .comparison-bar {
+      background: linear-gradient(90deg, rgba(201,168,76,0.8), rgba(201,168,76,0.4));
+      border-radius: 4px;
+    }
+    .comparison-bar-full {
+      background: linear-gradient(90deg, rgba(100,130,160,0.5), rgba(100,130,160,0.3));
+      border-radius: 4px;
+    }
+    .whatsapp-cta {
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      box-shadow: 0 8px 32px rgba(37,211,102,0.4);
+      animation: pulseGold 2.5s ease-in-out infinite;
+    }
+    .whatsapp-cta:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 40px rgba(37,211,102,0.55);
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #C9A84C 0%, #e8c96a 50%, #C9A84C 100%);
+      background-size: 200% auto;
+      color: #020c1b;
+      font-weight: 900;
+      transition: all 0.3s ease;
+    }
+    .gold-btn:hover {
+      background-position: right center;
+      box-shadow: 0 8px 30px rgba(201,168,76,0.5);
+      transform: translateY(-2px);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .badge-hot {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      animation: pulseGold 1.8s infinite;
+      box-shadow: 0 0 20px rgba(220,38,38,0.5);
+    }
+    .num-highlight {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+    }
+    .amenity-icon {
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.25);
+    }
+    .deco-line::before {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, #C9A84C, transparent);
+      margin-bottom: 12px;
+    }
+    .navbar {
+      background: rgba(2, 12, 27, 0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+    .star-field {
+      background-image:
+        radial-gradient(1px 1px at 20% 30%, rgba(201,168,76,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 80% 20%, rgba(201,168,76,0.2) 0%, transparent 100%),
+        radial-gradient(1px 1px at 50% 80%, rgba(201,168,76,0.15) 0%, transparent 100%),
+        radial-gradient(2px 2px at 10% 60%, rgba(255,255,255,0.1) 0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 70%, rgba(255,255,255,0.08) 0%, transparent 100%);
+    }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      animation: ticker 20s linear infinite;
+      display: flex;
+      width: max-content;
+    }
+    @keyframes countUp {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .count-anim {
+      animation: countUp 0.6s ease forwards;
+    }
+    .sticky-bottom {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+    }
+    .gradient-border {
+      position: relative;
+    }
+    .gradient-border::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(201,168,76,0.6), rgba(201,168,76,0.1), rgba(201,168,76,0.6));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .save-pill {
+      background: linear-gradient(135deg, rgba(220,38,38,0.2), rgba(239,68,68,0.1));
+      border: 1px solid rgba(239,68,68,0.4);
+    }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+
+<body class="hero-bg">
+
+  <!-- TICKER BAR -->
+  <div class="overflow-hidden bg-gold-500/10 border-b border-gold-500/20 py-2">
+    <div class="ticker-track text-gold-400 text-xs font-body font-semibold" style="direction:ltr;">
+      <span class="mx-8">🏆 Vista 3 – Al Reem Island</span>
+      <span class="mx-8">💎 780,000 AED | 1,382 AED/sqft</span>
+      <span class="mx-8">🔥 48% أقل من متوسط السوق</span>
+      <span class="mx-8">🌊 إطلالة مائية كاملة</span>
+      <span class="mx-8">📅 تسليم Q4 2029</span>
+      <span class="mx-8">🏆 Vista 3 – Al Reem Island</span>
+      <span class="mx-8">💎 780,000 AED | 1,382 AED/sqft</span>
+      <span class="mx-8">🔥 48% أقل من متوسط السوق</span>
+      <span class="mx-8">🌊 إطلالة مائية كاملة</span>
+      <span class="mx-8">📅 تسليم Q4 2029</span>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar sticky top-0 z-50 px-5 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full gold-btn flex items-center justify-center text-sm font-black">V</div>
+      <div>
+        <p class="text-white font-bold text-sm leading-none">Vista 3</p>
+        <p class="text-gold-400 text-xs">Al Reem Island</p>
+      </div>
+    </div>
+    <a href="https://wa.me/963983025324?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%B9%D8%B1%D8%B6%20%D8%B4%D9%82%D8%A9%20Vista%203%20%D9%81%D9%8A%20%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B1%D9%8A%D9%85%20%D8%A8%D9%85%D8%A8%D9%84%D8%BA%20780%20%D8%A3%D9%84%D9%81%D9%8A%D9%86%D8%8C%20%D8%A3%D8%B1%D8%AC%D9%88%20%D8%AA%D8%B2%D9%88%D9%8A%D8%AF%D9%8A%20%D8%A8%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84"
+       class="whatsapp-cta text-white text-xs font-bold px-4 py-2 rounded-full flex items-center gap-2 transition-all duration-300">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      استفسر الآن
+    </a>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="relative min-h-screen flex flex-col items-center justify-center px-5 pt-10 pb-32 star-field water-overlay">
+    <div class="absolute top-20 left-1/4 w-64 h-64 rounded-full opacity-10 pointer-events-none" style="background: radial-gradient(circle, #C9A84C, transparent); filter: blur(60px);"></div>
+    <div class="absolute bottom-32 right-1/4 w-48 h-48 rounded-full opacity-8 pointer-events-none" style="background: radial-gradient(circle, #1a6b9a, transparent); filter: blur(50px);"></div>
+
+    <div class="reveal badge-hot text-white text-xs font-black px-5 py-2 rounded-full mb-6 tracking-widest uppercase flex items-center gap-2">
+      <span>🔥</span>
+      <span>EXCLUSIVE HOT DEAL</span>
+      <span>🔥</span>
+    </div>
+
+    <div class="text-center max-w-xl mx-auto">
+      <h1 class="text-4xl sm:text-5xl font-black leading-tight mb-3 text-white reveal" style="transition-delay:0.1s; font-family:'Cairo',sans-serif;">
+        فرصة استثمارية
+        <br />
+        <span class="gold-shimmer">لا تُعوَّض</span>
+      </h1>
+
+      <div class="reveal flex flex-col items-center gap-2 my-5" style="transition-delay:0.2s;">
+        <div class="glass-card gradient-border rounded-2xl px-6 py-4 text-center">
+          <p class="text-gold-400 text-sm font-semibold mb-1">الميزة التنافسية الأبرز</p>
+          <p class="text-white text-3xl font-black num-highlight leading-none">
+            خصم <span class="gold-shimmer">48%</span>
+          </p>
+          <p class="text-slate-300 text-sm mt-1">عن <strong class="text-white">متوسط سعر السوق</strong> في جزيرة الريم</p>
+        </div>
+      </div>
+
+      <p class="text-slate-300 text-base leading-relaxed reveal mb-6" style="transition-delay:0.3s;">
+        شقة فاخرة من <strong class="text-gold-400">غرفة نوم واحدة</strong> في مشروع
+        <strong class="text-white">Vista 3</strong> – جزيرة الريم، أبوظبي
+        <br />
+        <span class="text-gold-400 font-bold">إطلالة مائية كاملة على القناة</span> من طابق مرتفع
+      </p>
+
+      <div class="reveal glass-card gradient-border rounded-3xl px-6 py-5 mb-6 text-center" style="transition-delay:0.4s;">
+        <p class="text-slate-400 text-xs font-semibold uppercase tracking-widest mb-2">سعر إعادة البيع الحصري</p>
+        <p class="num-highlight gold-shimmer text-5xl sm:text-6xl font-black leading-none">780,000</p>
+        <p class="text-gold-400 font-bold text-lg mt-1">درهم إماراتي</p>
+        <div class="flex items-center justify-center gap-3 mt-3">
+          <span class="bg-white/5 border border-white/10 text-slate-300 text-xs px-3 py-1 rounded-full">1,382 AED/sqft</span>
+          <span class="bg-white/5 border border-white/10 text-slate-300 text-xs px-3 py-1 rounded-full">564 قدم مربع</span>
+        </div>
+      </div>
+
+      <div class="reveal flex flex-col gap-3 max-w-xs mx-auto" style="transition-delay:0.5s;">
+        <a href="https://wa.me/963983025324?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%B9%D8%B1%D8%B6%20%D8%B4%D9%82%D8%A9%20Vista%203%20%D9%81%D9%8A%20%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B1%D9%8A%D9%85%20%D8%A8%D9%85%D8%A8%D9%84%D8%BA%20780%20%D8%A3%D9%84%D9%81%D9%8A%D9%86%D8%8C%20%D8%A3%D8%B1%D8%AC%D9%88%20%D8%AA%D8%B2%D9%88%D9%8A%D8%AF%D9%8A%20%D8%A8%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84"
+           class="whatsapp-cta text-white font-black text-base px-6 py-4 rounded-2xl flex items-center justify-center gap-3 transition-all duration-300">
+          <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          احجز استشارتك المجانية الآن
+        </a>
+        <p class="text-slate-500 text-xs text-center">⏳ وحدة واحدة فقط متاحة بهذا السعر</p>
+      </div>
+    </div>
+
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 opacity-40 animate-float">
+      <p class="text-xs text-slate-400">اكتشف المزيد</p>
+      <svg width="20" height="20" fill="none" stroke="#C9A84C" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+  </section>
+<!-- QUICK SPECS -->
+  <section class="px-5 py-16 max-w-2xl mx-auto">
+    <div class="section-divider mb-12"></div>
+    <div class="reveal text-center mb-10">
+      <p class="text-gold-400 text-xs uppercase tracking-widest font-semibold mb-2">مواصفات الوحدة</p>
+      <h2 class="text-2xl font-black text-white">نظرة سريعة على العقار</h2>
+    </div>
+    <div class="grid grid-cols-2 gap-4 reveal">
+      <div class="glass-card gradient-border rounded-2xl p-5 text-center">
+        <div class="amenity-icon w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3">
+          <svg width="24" height="24" fill="none" stroke="#C9A84C" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <p class="text-gold-400 text-xl font-black num-highlight">1</p>
+        <p class="text-slate-400 text-xs mt-1">غرفة نوم</p>
+      </div>
+      <div class="glass-card gradient-border rounded-2xl p-5 text-center">
+        <div class="amenity-icon w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3">
+          <svg width="24" height="24" fill="none" stroke="#C9A84C" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 12h16M4 12a2 2 0 01-2-2V6a2 2 0 012-2h16a2 2 0 012 2v4a2 2 0 01-2 2M4 12v6a2 2 0 002 2h12a2 2 0 002-2v-6"/></svg>
+        </div>
+        <p class="text-gold-400 text-xl font-black num-highlight">1</p>
+        <p class="text-slate-400 text-xs mt-1">حمام</p>
+      </div>
+      <div class="glass-card gradient-border rounded-2xl p-5 text-center">
+        <div class="amenity-icon w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3">
+          <svg width="24" height="24" fill="none" stroke="#C9A84C" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <p class="text-gold-400 text-xl font-black num-highlight">564</p>
+        <p class="text-slate-400 text-xs mt-1">قدم مربع</p>
+      </div>
+      <div class="glass-card gradient-border rounded-2xl p-5 text-center">
+        <div class="amenity-icon w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3">
+          <svg width="24" height="24" fill="none" stroke="#C9A84C" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        </div>
+        <p class="text-gold-400 text-sm font-black leading-tight">Al Reem<br/>Island</p>
+        <p class="text-slate-400 text-xs mt-1">الموقع</p>
+      </div>
+      <div class="glass-card gradient-border rounded-2xl p-5 text-center">
+        <div class="amenity-icon w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3">
+          <svg width="24" height="24" fill="none" stroke="#C9A84C" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <p class="text-gold-400 text-sm font-black leading-tight">Reportage<br/>Properties</p>
+        <p class="text-slate-400 text-xs mt-1">المطوّر</p>
+      </div>
+      <div class="glass-card gradient-border rounded-2xl p-5 text-center">
+        <div class="amenity-icon w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3">
+          <svg width="24" height="24" fill="none" stroke="#C9A84C" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <p class="text-gold-400 text-sm font-black leading-tight">Q4<br/>2029</p>
+        <p class="text-slate-400 text-xs mt-1">تاريخ التسليم</p>
+      </div>
+    </div>
+    <div class="reveal price-tag rounded-2xl p-5 mt-5 text-center" style="transition-delay:0.2s;">
+      <p class="text-slate-400 text-xs uppercase tracking-wider mb-1">سعر القدم المربع</p>
+      <p class="gold-shimmer num-highlight text-4xl font-black">1,382 AED</p>
+      <p class="text-slate-400 text-xs mt-1">مقابل <strong class="text-white">2,648 AED</strong> متوسط السوق – وفّر أكثر من 65% على القدم!</p>
+    </div>
+    <div class="reveal mt-5 glass-card-light rounded-2xl p-4 flex items-center gap-4" style="transition-delay:0.3s;">
+      <div class="amenity-icon w-12 h-12 rounded-xl flex items-center justify-center shrink-0">
+        <svg width="22" height="22" fill="none" stroke="#C9A84C" stroke-width="1.5" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      </div>
+      <div>
+        <p class="text-white font-bold text-sm">إطلالة مائية كاملة على القناة</p>
+        <p class="text-slate-400 text-xs mt-0.5">من طابق مرتفع – مشهد بانورامي لا مثيل له</p>
+      </div>
+      <span class="mr-auto text-gold-400 text-lg">🌊</span>
+    </div>
+  </section>
+
+  <!-- MARKET ARBITRAGE -->
+  <section class="px-5 py-16 max-w-2xl mx-auto">
+    <div class="section-divider mb-12"></div>
+    <div class="reveal text-center mb-10">
+      <p class="text-gold-400 text-xs uppercase tracking-widest font-semibold mb-2">تحليل السوق</p>
+      <h2 class="text-2xl font-black text-white leading-tight">
+        لماذا هذه
+        <span class="gold-shimmer">الصفقة الأذكى</span>
+        <br />في جزيرة الريم؟
+      </h2>
+      <p class="text-slate-400 text-sm mt-3 max-w-sm mx-auto">أرقام السوق الحقيقية تتحدث عن نفسها – الفجوة السعرية نادراً ما تتاح</p>
+    </div>
+    <div class="reveal glass-card gradient-border rounded-3xl p-6 mb-5" style="transition-delay:0.1s;">
+      <div class="mb-6">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <p class="text-slate-400 text-xs uppercase tracking-wider">متوسط سعر السوق</p>
+            <p class="text-slate-300 text-sm">جزيرة الريم – أبوظبي</p>
+          </div>
+          <div class="text-left">
+            <p class="text-white font-black text-xl num-highlight">1,493,720</p>
+            <p class="text-slate-400 text-xs">درهم إماراتي</p>
+          </div>
+        </div>
+        <div class="h-3 w-full comparison-bar-full"></div>
+        <p class="text-slate-500 text-xs mt-1">📊 البيانات المرجعية لمبيعات المنطقة</p>
+      </div>
+      <div class="section-divider my-4"></div>
+      <div class="mb-6">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <p class="text-gold-400 text-xs uppercase tracking-wider font-semibold">هذه الوحدة الحصرية</p>
+            <p class="text-white text-sm font-bold">Vista 3 – العرض الخاص</p>
+          </div>
+          <div class="text-left">
+            <p class="gold-shimmer font-black text-xl num-highlight">780,000</p>
+            <p class="text-gold-400 text-xs">درهم إماراتي</p>
+          </div>
+        </div>
+        <div class="h-3 rounded" style="width: 52%; background: linear-gradient(90deg, #C9A84C, #e8c96a);"></div>
+        <p class="text-gold-400 text-xs mt-1 font-semibold">✅ فقط 52% من متوسط السوق</p>
+      </div>
+      <div class="save-pill rounded-2xl p-4 text-center">
+        <p class="text-slate-300 text-sm mb-1">🎯 توفير فوري بالمقارنة مع متوسط السوق</p>
+        <p class="text-red-400 font-black text-3xl num-highlight">713,720+</p>
+        <p class="text-red-400 text-sm font-bold">درهم إماراتي</p>
+        <p class="text-slate-400 text-xs mt-2">هذا ليس مجرد خصم – هذا رأس مال محفوظ منذ اليوم الأول</p>
+      </div>
+    </div>
+    <div class="reveal text-center" style="transition-delay:0.2s;">
+      <div class="glass-card gradient-border inline-flex flex-col items-center rounded-3xl px-10 py-7">
+        <p class="text-slate-400 text-xs uppercase tracking-widest mb-2">فجوة السعر</p>
+        <p class="gold-shimmer num-highlight font-black" style="font-size: 5rem; line-height:1;">48%</p>
+        <p class="text-white font-bold text-lg mt-1">أقل من متوسط السوق</p>
+        <div class="section-divider my-4 w-full"></div>
+        <p class="text-slate-400 text-sm max-w-xs text-center">
+          في سوق أبوظبي المتنامي، الدخول بسعر أدنى بـ 48% من المتوسط يعني
+          <strong class="text-gold-400">هامش نمو استثنائي</strong> وعائد مضاعف عند البيع أو الإيجار
+        </p>
+      </div>
+    </div>
+    <div class="reveal grid grid-cols-3 gap-3 mt-5" style="transition-delay:0.3s;">
+      <div class="glass-card-light rounded-2xl p-4 text-center">
+        <p class="text-gold-400 text-xl font-black num-highlight">7%+</p>
+        <p class="text-slate-400 text-xs mt-1">عائد إيجاري متوقع</p>
+      </div>
+      <div class="glass-card-light rounded-2xl p-4 text-center">
+        <p class="text-gold-400 text-xl font-black num-highlight">48%</p>
+        <p class="text-slate-400 text-xs mt-1">أقل من المتوسط</p>
+      </div>
+      <div class="glass-card-light rounded-2xl p-4 text-center">
+        <p class="text-gold-400 text-xl font-black num-highlight">Q4</p>
+        <p class="text-slate-400 text-xs mt-1">تسليم 2029</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROPERTY DESCRIPTION -->
+  <section class="px-5 py-16 max-w-2xl mx-auto">
+    <div class="section-divider mb-12"></div>
+    <div class="reveal text-center mb-10">
+      <p class="text-gold-400 text-xs uppercase tracking-widest font-semibold mb-2">تصميم الوحدة</p>
+      <h2 class="text-2xl font-black text-white">حياة فاخرة بكل التفاصيل</h2>
+    </div>
+    <div class="reveal glass-card gradient-border rounded-3xl p-6 mb-5">
+      <p class="text-slate-300 leading-loose text-sm">
+        تُقدّم شقة <strong class="text-white">Vista 3</strong> تجربة معيشية فريدة تجمع بين الأناقة المعاصرة والراحة الاستثنائية. يتميز التصميم المفتوح الخاص بها بغرفة معيشة وطعام مدمجتين تفتحان على إطلالة ساحرة للقناة المائية من خلال نوافذ بانورامية واسعة. تحتضن المطبخ العصري المجهّز بأجهزة مدمجة وتشطيبات راقية المستوى. غرفة النوم الفسيحة مع خزائن جدارية مدمجة توفر مساحة تخزين أنيقة وعملية في آنٍ واحد.
+      </p>
+      <div class="section-divider my-5"></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="flex items-center gap-3">
+          <span class="text-gold-400 text-lg">🏠</span>
+          <p class="text-slate-300 text-sm">تصميم مفتوح للمعيشة والطعام</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-gold-400 text-lg">🍳</span>
+          <p class="text-slate-300 text-sm">مطبخ بأجهزة مدمجة فاخرة</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-gold-400 text-lg">🪟</span>
+          <p class="text-slate-300 text-sm">نوافذ بانورامية واسعة</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-gold-400 text-lg">🛏️</span>
+          <p class="text-slate-300 text-sm">خزائن جدارية مدمجة</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AMENITIES -->
+  <section class="px-5 py-16 max-w-2xl mx-auto">
+    <div class="section-divider mb-12"></div>
+    <div class="reveal text-center mb-10">
+      <p class="text-gold-400 text-xs uppercase tracking-widest font-semibold mb-2">المرافق والخدمات</p>
+      <h2 class="text-2xl font-black text-white">كل ما تحتاجه في مكان واحد</h2>
+    </div>
+    <div class="grid grid-cols-2 gap-4 reveal">
+      <div class="glass-card-light gradient-border rounded-2xl p-4 flex items-center gap-3">
+        <div class="amenity-icon w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
+          <svg width="20" height="20" fill="none" stroke="#C9A84C" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        </div>
+        <div>
+          <p class="text-white text-sm font-semibold">شرفة</p>
+          <p class="text-slate-500 text-xs">Balcony</p>
+        </div>
+      </div>
+      <div class="glass-card-light gradient-border rounded-2xl p-4 flex items-center gap-3">
+        <div class="amenity-icon w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
+          <svg width="20" height="20" fill="none" stroke="#C9A84C" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div>
+          <p class="text-white text-sm font-semibold">تكييف مركزي</p>
+          <p class="text-slate-500 text-xs">Central A/C</p>
+        </div>
+      </div>
+      <div class="glass-card-light gradient-border rounded-2xl p-4 flex items-center gap-3">
+        <div class="amenity-icon w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
+          <svg width="20" height="20" fill="none" stroke="#C9A84C" stroke-width="1.5" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div>
+          <p class="text-white text-sm font-semibold">موقف مسقوف</p>
+          <p class="text-slate-500 text-xs">Covered Parking</p>
+        </div>
+      </div>
+      <div class="glass-card-light gradient-border rounded-2xl p-4 flex items-center gap-3">
+        <div class="amenity-icon w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
+          <svg width="20" height="20" fill="none" stroke="#C9A84C" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 118 2.45M3 3l9 9"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div>
+          <p class="text-white text-sm font-semibold">مسبح مشترك</p>
+          <p class="text-slate-500 text-xs">Shared Pool</p>
+        </div>
+      </div>
+      <div class="glass-card-light gradient-border rounded-2xl p-4 flex items-center gap-3">
+        <div class="amenity-icon w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
+          <svg width="20" height="20" fill="none" stroke="#C9A84C" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        </div>
+        <div>
+          <p class="text-white text-sm font-semibold">صالة رياضية</p>
+          <p class="text-slate-500 text-xs">Shared Gym</p>
+        </div>
+      </div>
+      <div class="glass-card-light gradient-border rounded-2xl p-4 flex items-center gap-3">
+        <div class="amenity-icon w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
+          <svg width="20" height="20" fill="none" stroke="#C9A84C" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <p class="text-white text-sm font-semibold">أمن وحراسة</p>
+          <p class="text-slate-500 text-xs">Security</p>
+        </div>
+      </div>
+      <div class="glass-card-light gradient-border rounded-2xl p-4 flex items-center gap-3 col-span-2">
+        <div class="amenity-icon w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
+          <svg width="20" height="20" fill="none" stroke="#C9A84C" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+        </div>
+        <div>
+          <p class="text-white text-sm font-semibold">منطقة ألعاب للأطفال</p>
+          <p class="text-slate-500 text-xs">Children's Play Area – بيئة آمنة ومرحة</p>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- PROJECT DETAILS TABLE -->
+  <section class="px-5 py-16 max-w-2xl mx-auto">
+    <div class="section-divider mb-12"></div>
+    <div class="reveal text-center mb-10">
+      <p class="text-gold-400 text-xs uppercase tracking-widest font-semibold mb-2">تفاصيل المشروع</p>
+      <h2 class="text-2xl font-black text-white">Vista 3 – جزيرة الريم</h2>
+    </div>
+    <div class="reveal glass-card gradient-border rounded-3xl overflow-hidden">
+      <div class="p-1">
+        <table class="w-full text-sm">
+          <tbody>
+            <tr class="border-b border-white/5">
+              <td class="px-5 py-4 text-slate-400">اسم المشروع</td>
+              <td class="px-5 py-4 text-white font-semibold text-left">Vista 3</td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="px-5 py-4 text-slate-400">الموقع</td>
+              <td class="px-5 py-4 text-white font-semibold text-left">Al Reem Island, Abu Dhabi</td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="px-5 py-4 text-slate-400">المطوّر</td>
+              <td class="px-5 py-4 text-white font-semibold text-left">Reportage Properties</td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="px-5 py-4 text-slate-400">نوع الوحدة</td>
+              <td class="px-5 py-4 text-white font-semibold text-left">1 غرفة نوم | 1 حمام</td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="px-5 py-4 text-slate-400">المساحة</td>
+              <td class="px-5 py-4 text-white font-semibold text-left">564 sqft</td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="px-5 py-4 text-slate-400">الطابق والإطلالة</td>
+              <td class="px-5 py-4 text-gold-400 font-bold text-left">طابق مرتفع | إطلالة كاملة على القناة</td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="px-5 py-4 text-slate-400">السعر</td>
+              <td class="px-5 py-4 font-black text-left"><span class="gold-shimmer num-highlight text-lg">780,000 AED</span></td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="px-5 py-4 text-slate-400">سعر القدم</td>
+              <td class="px-5 py-4 text-gold-400 font-bold text-left">1,382 AED/sqft</td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="px-5 py-4 text-slate-400">الحالة</td>
+              <td class="px-5 py-4 text-left"><span class="bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs px-2 py-1 rounded-full">Off-Plan</span></td>
+            </tr>
+            <tr>
+              <td class="px-5 py-4 text-slate-400">تاريخ التسليم</td>
+              <td class="px-5 py-4 text-white font-semibold text-left">Q4 2029</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA SECTION -->
+  <section class="px-5 py-16 max-w-2xl mx-auto mb-24">
+    <div class="section-divider mb-12"></div>
+    <div class="reveal glass-card gradient-border rounded-3xl p-8 text-center gold-glow">
+      <div class="badge-hot inline-flex items-center gap-2 text-white text-xs font-bold px-4 py-2 rounded-full mb-6">
+        <span class="w-2 h-2 bg-white rounded-full animate-pulse"></span>
+        وحدة واحدة فقط متاحة بهذا السعر
+      </div>
+      <h2 class="text-3xl font-black text-white mb-3 leading-tight">
+        لا تفوّت هذه
+        <br />
+        <span class="gold-shimmer">الفرصة الذهبية</span>
+      </h2>
+      <p class="text-slate-400 text-sm leading-relaxed mb-8 max-w-xs mx-auto">
+        سارع بالتواصل الآن للحصول على كامل التفاصيل والخطة التمويلية – فريقنا جاهز للإجابة على كل استفساراتك على مدار الساعة
+      </p>
+      <div class="grid grid-cols-3 gap-3 mb-8">
+        <div class="bg-white/5 rounded-xl p-3">
+          <p class="text-gold-400 font-black text-lg num-highlight">48%</p>
+          <p class="text-slate-500 text-xs">أقل من السوق</p>
+        </div>
+        <div class="bg-white/5 rounded-xl p-3">
+          <p class="text-gold-400 font-black text-lg num-highlight">713K+</p>
+          <p class="text-slate-500 text-xs">درهم توفير</p>
+        </div>
+        <div class="bg-white/5 rounded-xl p-3">
+          <p class="text-gold-400 font-black text-lg num-highlight">7%+</p>
+          <p class="text-slate-500 text-xs">عائد إيجاري</p>
+        </div>
+      </div>
+      <a href="https://wa.me/963983025324?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%B9%D8%B1%D8%B6%20%D8%B4%D9%82%D8%A9%20Vista%203%20%D9%81%D9%8A%20%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B1%D9%8A%D9%85%20%D8%A8%D9%85%D8%A8%D9%84%D8%BA%20780%20%D8%A3%D9%84%D9%81%D9%8A%D9%86%D8%8C%20%D8%A3%D8%B1%D8%AC%D9%88%20%D8%AA%D8%B2%D9%88%D9%8A%D8%AF%D9%8A%20%D8%A8%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84"
+         class="whatsapp-cta w-full text-white font-black text-lg px-6 py-5 rounded-2xl flex items-center justify-center gap-3 transition-all duration-300 mb-4">
+        <svg width="26" height="26" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        تواصل عبر واتساب الآن
+      </a>
+      <p class="text-slate-600 text-xs">استجابة فورية · استشارة مجانية · لا التزامات</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/5 px-5 py-8 text-center">
+    <p class="text-slate-600 text-xs">Vista 3 – Al Reem Island, Abu Dhabi | Reportage Properties</p>
+    <p class="text-slate-700 text-xs mt-1">جميع الأسعار والمعلومات تخضع للتغيير · للاستفسار تواصل معنا مباشرة</p>
+  </footer>
+
+  <!-- STICKY BOTTOM CTA -->
+  <div class="sticky-bottom p-3" style="background: linear-gradient(to top, rgba(2,12,27,0.98) 60%, transparent); padding-bottom: env(safe-area-inset-bottom, 12px);">
+    <a href="https://wa.me/963983025324?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%B9%D8%B1%D8%B6%20%D8%B4%D9%82%D8%A9%20Vista%203%20%D9%81%D9%8A%20%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B1%D9%8A%D9%85%20%D8%A8%D9%85%D8%A8%D9%84%D8%BA%20780%20%D8%A3%D9%84%D9%81%D9%8A%D9%86%D8%8C%20%D8%A3%D8%B1%D8%AC%D9%88%20%D8%AA%D8%B2%D9%88%D9%8A%D8%AF%D9%8A%20%D8%A8%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84"
+       class="whatsapp-cta w-full text-white font-black text-base px-6 py-4 rounded-2xl flex items-center justify-center gap-3 transition-all duration-300 max-w-sm mx-auto">
+      <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      <span>استفسر الآن – واتساب</span>
+      <span class="text-xs font-normal opacity-80">780,000 AED</span>
+    </a>
+  </div>
+
+  <!-- SCROLL REVEAL SCRIPT -->
+  <script>
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    document.querySelectorAll('.grid').forEach(grid => {
+      [...grid.children].forEach((child, i) => {
+        child.style.transitionDelay = `${i * 0.07}s`;
+      });
+    });
+
+    const footer = document.querySelector('footer');
+    const stickyCTA = document.querySelector('.sticky-bottom');
+    const footerObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        stickyCTA.style.opacity = e.isIntersecting ? '0' : '1';
+        stickyCTA.style.pointerEvents = e.isIntersecting ? 'none' : 'auto';
+      });
+    }, { threshold: 0.5 });
+    footerObserver.observe(footer);
+  </script>
+
+</body>
+</html>
